@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#030812">
+<title>Better Be Great · @@TITLE@@</title>
+<meta name="description" content="@@DESCRIPTION@@">
+<meta property="og:title" content="Better Be Great · @@TITLE@@">
+<meta property="og:description" content="@@DESCRIPTION@@">
+<meta property="og:type" content="website">
+<meta property="og:image" content="@@URL@@vorschau.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ink:#faf8f3;--accent:#ffa65d;--pad:7.1vw;--edge:clamp(12px,6vh,68px)}
+body{margin:0;overflow:hidden;background:#02040a;color:var(--ink);font:500 16px/1.2 "Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+main{width:100%;height:100vh;height:100dvh;position:relative;isolation:isolate;overflow:hidden}
+canvas{display:block;width:100%;height:100%;position:absolute;inset:0;object-fit:contain;z-index:-1}
+button{color:inherit;font:inherit;background:transparent;border:none;padding:0;cursor:pointer;touch-action:manipulation}
+button:hover{color:var(--accent)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+svg{display:block;width:1.45em;height:1.45em;stroke:currentColor;fill:none;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+#intro{position:absolute;left:var(--pad);top:47%;transform:translateY(-50%);pointer-events:none}
+#intro button{pointer-events:auto}
+#eyebrow{display:flex;align-items:center;gap:1em;font-size:clamp(9px,min(1.13vw,2vh),15px);font-weight:550;letter-spacing:.195em;text-transform:uppercase}
+#seal{width:3.26em;height:3.26em;stroke:var(--accent);stroke-width:2}
+h1{font-size:clamp(40px,min(8.82vw,16vh),180px);letter-spacing:-.048em;line-height:.91;margin:.32em 0 .45em -.043em;font-weight:700}
+h1 span{color:var(--accent)}
+#launch{display:flex;align-items:center;gap:1.08em;font-size:clamp(13px,1.3vw,20px);font-weight:600;letter-spacing:-.02em}
+#disc{display:grid;place-items:center;width:3.3em;height:3.3em;border-radius:50%;background:var(--accent);color:#070c12;transition:transform .24s}
+#disc svg{fill:currentColor;stroke-width:1.25;transform:translateX(4%);width:1.26em}
+#launch:hover #disc{transform:scale(1.09)}
+#duration,output{font:400 .78em/1.1 ui-monospace,Menlo,monospace;color:#c5c6cb;letter-spacing:.055em;font-variant-numeric:tabular-nums}
+#duration{padding-left:1.25em;border-left:1px solid #ffffff47}
+#bar{position:absolute;bottom:var(--edge);left:var(--pad);right:var(--pad);display:flex;align-items:center;gap:1em;justify-content:space-between;font-size:clamp(13px,1.18vw,19px)}
+nav{display:flex;gap:clamp(20px,3vw,54px);align-items:center}
+nav button{display:flex;align-items:baseline;gap:.7em;color:#a6afbd;position:relative;padding:.82em 0;font-weight:500;transition:color .25s}
+nav button span{font:500 .71em ui-monospace,Menlo,monospace;letter-spacing:.07em}
+nav button[aria-pressed=true]{color:var(--ink)}
+nav button[aria-pressed=true] span{color:var(--accent)}
+nav button[aria-pressed=true]:after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--accent)}
+.actions,#scrub{display:flex;align-items:center;gap:clamp(4px,1vw,22px)}
+.actions button,#scrub button{display:grid;place-items:center;width:2.55em;height:2.55em;border-radius:50%}
+#scrub{flex:1}
+input{cursor:pointer;min-width:30px;flex:1;margin:0 6px;accent-color:var(--accent);height:22px;appearance:none;background:transparent}
+input::-webkit-slider-runnable-track{height:3px;background:linear-gradient(to right,var(--accent) var(--progress),#ffffff59 var(--progress))}
+input::-webkit-slider-thumb{appearance:none;background:#fff;border-radius:50%;width:11px;height:11px;margin-top:-4px}
+input::-moz-range-track{height:3px;background:#ffffff59}input::-moz-range-progress{background:var(--accent)}
+input::-moz-range-thumb{background:#fff;border:none;width:11px;height:11px}
+#return{position:absolute;top:var(--edge);left:var(--pad);display:flex;align-items:center;gap:.6em;padding:.6em 0;font-size:clamp(13px,1.18vw,19px)}
+#screen{position:absolute;inset:0;cursor:pointer}
+#bar,#return{transition:opacity .26s}
+main:not(.cover) #bar{bottom:4%;left:4%;right:4%}
+main:not(.cover):before{content:'';position:absolute;inset:0;background:linear-gradient(0deg,#000a,transparent 19%,transparent 86%,#0007);pointer-events:none}
+.cover #scrub,.cover #return,.cover #screen,main:not(.cover) nav,main:not(.cover) #intro,[hidden]{display:none!important}
+main.sleep #bar,main.sleep #return,main.sleep:before{opacity:0;pointer-events:none}
+main.sleep,main.sleep #screen{cursor:none}
+#issue{position:absolute;inset:0;background:#050914f7;display:grid;align-content:center;justify-items:center;gap:24px;text-align:center;padding:10%;line-height:1.6}
+#issue button{color:var(--accent)}
+@media(max-aspect-ratio:1079/1000){
+ :root{--pad:7vw;--edge:4.8vh}
+ #intro{top:auto;bottom:17%;transform:none}
+ #eyebrow{font-size:clamp(9px,2.1vw,14px)}
+ h1{font-size:min(16.2vw,10.6vh);margin:.21em 0 .34em -.04em}
+ #bar{gap:.15em;font-size:clamp(12px,2.4vw,16px)}
+ nav{gap:4.3vw}
+ nav button{gap:.36em}
+ .actions,#scrub{gap:0}
+ #duration{font-size:11px}
+ #launch{font-size:clamp(13px,3vw,18px)}
+}
+@media(max-width:540px){nav button span{display:none}#bar{font-size:12px}output{font-size:10px}#bar{gap:0}#scrub button,.actions button{width:2.65em;height:3.15em}}
+@media(max-height:420px) and (min-aspect-ratio:108/100){#intro{top:43%}#launch{font-size:11px}#eyebrow{font-size:8px}#bar{font-size:11px}h1{margin-top:.21em;margin-bottom:.3em}#seal{width:2.6em;height:2.6em}}
+@media(max-height:290px){#duration,#eyebrow{display:none}#bar{font-size:10px}h1{font-size:15vh}#disc{width:2.75em;height:2.75em}nav{gap:3vw}}
+#intro a,nav a{pointer-events:auto;color:#d4d8e1;font-weight:450;text-underline-offset:.3em;text-decoration-color:#ffffff48}
+#intro a:hover,nav a:hover{color:var(--accent)}
+#single{display:block;width:fit-content;margin-top:1.55em;font-size:clamp(12px,1vw,17px)}
+nav strong{font-weight:550;color:var(--ink)}nav small{color:#c5c6cb;font:400 .86em ui-monospace,Menlo,monospace}
+nav.single{gap:1.3em}nav.single a{font-size:.87em}
+@media(max-width:540px){nav.single{gap:.65em}nav.single a{font-size:10px}#single{margin-top:1em;font-size:11px}}
+@media(max-height:460px){#single{margin-top:.7em;font-size:10px}}
+@media(max-height:260px){#single{display:none}}
+@media(max-width:330px){nav.single a{display:none}}
+</style>
+</head>
+<body>
+<main id="player" class="cover" aria-label="Better Be Great">
+<canvas id="art" aria-hidden="true"></canvas>
+<section id="intro">
+<div id="eyebrow"><svg id="seal" viewBox="-25 -25 50 50" aria-hidden="true"></svg>Eine Welt im Wandel</div>
+<h1>Better<br>Be Great<span>.</span></h1>
+<button id="launch"><span id="disc"><svg viewBox="0 0 24 24"><path d="M5 3 21 12 5 21Z"/></svg></span><span id="startLabel">Abspielen</span><span id="duration">01:00</span></button>
+@@SINGLE@@
+</section>
+<div id="screen" aria-hidden="true"></div>
+<button id="return"><svg viewBox="0 0 24 24"><path d="M19 12H4m7-7-7 7 7 7"/></svg>Zur Auswahl</button>
+<div id="bar">
+<nav aria-label="Animation wählen">
+<button aria-pressed="true"><span>01</span>Synapse</button>
+<button aria-pressed="false"><span>02</span>Resonanz</button>
+<button aria-pressed="false"><span>03</span>Orbit</button>
+</nav>
+<div id="scrub">
+<button id="toggle" aria-label="Pause"></button>
+<output id="current">00:00</output>
+<input id="time" type="range" min="0" max="60" step="0.05" value="0" aria-label="Zeit in Sekunden">
+<output>01:00</output>
+</div>
+<div class="actions">
+<button id="sound" aria-label="Ton aus"></button>
+<button id="full" aria-label="Vollbild"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
+</div>
+</div>
+<div id="issue" role="alert" hidden><span></span><button onclick="location.reload()">Erneut versuchen</button></div>
+<noscript>Bitte aktiviere JavaScript, um die Animation zu starten.</noscript>
+</main>
+<script>
+'use strict';
+const singleScene=@@SCENE@@, singleSizes=@@SIZES@@;
+const engineCode="@@ENGINE@@", musicCode="@@MUSIC@@", source=@@SOURCE@@;
+@@SCRIPT@@
+</script>
+</body>
+</html>
